@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f4ef">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-zcODbAsmiXizbXibOy1F/IrHK9MrTTWVR4rB5/T5tI8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<title>IELTS Type — 雅思打字练习</title>
+<style>
+:root{--ink:#17241f;--muted:#78817b;--line:#e6e8e2;--paper:#fff;--canvas:#f5f4ef;--green:#245c48;--green-dark:#194635;--green-soft:#e8f1eb;--orange:#e6a05b;--red:#c45b50;--shadow:0 16px 48px rgba(32,48,39,.07)}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--canvas);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,textarea{font:inherit}button{cursor:pointer}
+.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 max(6vw,calc((100vw - 1180px)/2));border-bottom:1px solid rgba(23,36,31,.07);background:rgba(255,255,255,.62)}.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.03em}.brand-mark{display:grid;width:35px;height:35px;place-items:center;color:#fff;background:var(--green);border-radius:11px;font-family:Georgia,serif;font-size:20px;font-weight:400}.brand small{display:block;margin-top:2px;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:.14em}.top-note{color:var(--muted);font-size:13px}
+main{width:min(1120px,calc(100% - 40px));margin:44px auto 70px}.eyebrow{color:var(--green);font-size:11px;font-weight:750;letter-spacing:.16em;text-transform:uppercase}.heading-row{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:25px}h1{margin:8px 0 0;font-size:clamp(29px,4vw,42px);line-height:1.14;letter-spacing:-.055em}.intro{max-width:430px;margin:0 0 3px;color:var(--muted);font-size:14px;line-height:1.75}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:15px;padding:13px 16px;background:var(--paper);border:1px solid var(--line);border-radius:14px}.mode-group,.duration-group{display:flex;align-items:center;gap:5px}.control-label{margin-right:7px;color:var(--muted);font-size:12px}.segmented button{padding:8px 12px;color:#69736d;background:transparent;border:0;border-radius:8px;font-size:12px;transition:.18s ease}.segmented button:hover{color:var(--green);background:#f4f7f4}.segmented button.active{color:var(--green-dark);background:var(--green-soft);font-weight:700}.segmented button:disabled{cursor:not-allowed;opacity:.48}.duration-group{min-width:345px;gap:9px}.duration-group input[type=range]{width:145px;accent-color:var(--green);cursor:pointer}.duration-group input[type=range]:disabled{cursor:not-allowed;opacity:.5}.duration-value{min-width:48px;color:var(--green);font-size:12px;font-weight:700}.duration-help{color:var(--muted);font-size:10px;white-space:nowrap}
+.essay-picker,.task-picker{display:flex;align-items:center;gap:8px}.essay-picker label,.task-picker label{color:var(--muted);font-size:12px;white-space:nowrap}.essay-picker select,.task-picker select{max-width:270px;min-height:37px;padding:0 30px 0 11px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:9px;font-size:12px;outline:none}.essay-picker select:focus,.task-picker select:focus{border-color:#82a893;box-shadow:0 0 0 3px rgba(36,92,72,.08)}.essay-picker select:disabled,.task-picker select:disabled{background:#f5f6f3;cursor:not-allowed;opacity:.65}.ai-badge{padding:4px 8px;color:#795523;background:#fbf1dc;border-radius:20px;font-size:10px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat{min-height:95px;padding:16px 18px;background:var(--paper);border:1px solid var(--line);border-radius:14px}.stat-label{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{color:#96a39a;font-size:14px}.stat-value{margin-top:9px;font-size:27px;font-variant-numeric:tabular-nums;font-weight:720;letter-spacing:-.055em}.stat-value span{margin-left:4px;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:0}.timer-stat .stat-value{color:var(--green)}.timer-stat.urgent .stat-value{color:var(--red)}
+.practice-card{overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.essay-head{padding:23px 27px 19px;border-bottom:1px solid var(--line)}.essay-meta{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px}.tag{padding:4px 8px;color:var(--green);background:var(--green-soft);border-radius:20px;font-weight:700}.essay-title{margin:10px 0 14px;font-family:Georgia,"Times New Roman",serif;font-size:21px;font-weight:600;letter-spacing:-.02em}.prompt{padding:12px 14px;color:#44524a;background:#f8f8f5;border-left:3px solid var(--orange);border-radius:0 8px 8px 0;font-size:13px;line-height:1.7}.prompt strong{display:block;margin-bottom:3px;color:#8d6840;font-size:10px;letter-spacing:.08em;text-transform:uppercase}.essay-details{display:flex;justify-content:space-between;gap:14px;margin-top:12px;color:var(--muted);font-size:11px}.essay-details a{color:var(--green);text-decoration:none}.essay-details a:hover{text-decoration:underline}
+.task-visual{margin-top:14px;padding:14px 16px;background:#fff;border:1px solid #e8ebe5;border-radius:10px}.task-visual[hidden]{display:none}.visual-caption{margin:0 0 12px;color:#526158;font-size:12px;font-weight:700}.visual-chart{display:block;width:100%;height:auto;max-height:300px}.visual-chart text{fill:#66716a;font-family:system-ui,sans-serif;font-size:11px}.visual-chart .grid{stroke:#e6eae4;stroke-width:1}.visual-chart .axis{stroke:#aeb8b0;stroke-width:1}.visual-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:8px;color:#657169;font-size:11px}.legend-item{display:flex;align-items:center;gap:6px}.legend-swatch{width:9px;height:9px;border-radius:2px}.visual-table{width:100%;border-collapse:collapse;color:#46534b;font-size:12px;text-align:left}.visual-table th,.visual-table td{padding:9px 10px;border-bottom:1px solid #e9ece7}.visual-table th{color:#46584d;background:#f6f8f5;font-weight:700}.pie-panels,.map-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.pie-panel,.map-panel{text-align:center}.pie-title,.map-title{margin-bottom:9px;color:#59675e;font-size:11px;font-weight:700}.pie-chart{width:128px;height:128px;margin:auto;border-radius:50%;border:5px solid white;box-shadow:0 0 0 1px #e6eae4}.process-flow{display:flex;align-items:stretch;justify-content:center;gap:7px;flex-wrap:wrap}.process-step{display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 11px;color:#3c5a48;background:#edf5ef;border:1px solid #dfece2;border-radius:8px;font-size:11px;text-align:center}.process-arrow{align-self:center;color:#91a096;font-size:16px}.map-layout{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,55px);gap:5px;padding:10px;background:#f5f7f2;border:1px solid #e4e9e1;border-radius:8px}.map-cell{display:grid;place-items:center;padding:5px;color:#53645a;background:#fff;border:1px solid #e2e8e0;border-radius:5px;font-size:10px}
+.passage-wrap{padding:20px 27px 14px}.passage-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}.passage-label{color:var(--muted);font-size:11px;font-weight:650;letter-spacing:.04em}.passage-hint{color:#9aa29c;font-size:11px}.passage{max-height:185px;overflow:auto;padding:17px 19px;color:#66716a;background:#fafaf8;border:1px solid #eeefea;border-radius:10px;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.95;white-space:pre-wrap;overflow-wrap:anywhere;scroll-behavior:smooth}.passage .correct{color:#3b594a}.passage .incorrect{color:var(--red);background:#fff0ed;border-radius:2px}.passage .current{border-bottom:2px solid var(--orange)}.passage .upcoming{color:#a4aaa5}
+.input-area{padding:0 27px 20px}.input-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}.input-head label{color:var(--muted);font-size:11px;font-weight:650;letter-spacing:.04em}.input-status{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px}.status-dot{width:6px;height:6px;background:#c6ccc7;border-radius:50%}.status-dot.live{background:#5da77d;box-shadow:0 0 0 3px #e6f3eb}textarea{display:block;width:100%;min-height:124px;resize:vertical;padding:15px 17px;color:#263a30;background:#fff;border:1px solid #dfe4dd;border-radius:10px;outline:none;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.85;transition:border-color .2s,box-shadow .2s}textarea::placeholder{color:#aeb6b0}textarea:focus{border-color:#82a893;box-shadow:0 0 0 3px rgba(36,92,72,.08)}textarea:disabled{background:#f8f9f6;cursor:not-allowed}
+.card-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 27px;background:#fbfbf9;border-top:1px solid var(--line)}.progress-block{flex:1;min-width:160px}.progress-copy{display:flex;justify-content:space-between;margin-bottom:8px;color:var(--muted);font-size:11px}.progress-copy strong{color:var(--ink);font-weight:650}.progress-track{height:5px;overflow:hidden;background:#e9ece7;border-radius:8px}.progress-fill{width:0;height:100%;background:var(--green);border-radius:inherit;transition:width .15s ease}.actions{display:flex;align-items:center;gap:8px}.btn{min-height:37px;padding:0 14px;border:1px solid #dfe4dd;border-radius:9px;color:#4a5850;background:white;font-size:12px;font-weight:650;transition:.18s ease}.btn:hover{border-color:#aab9ae;background:#f8faf8}.btn-primary{min-width:112px;color:white;background:var(--green);border-color:var(--green)}.btn-primary:hover{color:white;background:var(--green-dark);border-color:var(--green-dark)}.btn:disabled{cursor:not-allowed;opacity:.5}.result{display:none;margin-top:15px;padding:15px 18px;color:#385244;background:#edf5ef;border:1px solid #d9e9dc;border-radius:12px;font-size:13px;line-height:1.7}.result.visible{display:block}.result strong{color:var(--green-dark)}.footnote{margin:16px 2px 0;color:#9aa19b;font-size:11px;line-height:1.7}
+@media(max-width:1100px){.toolbar{flex-wrap:wrap}.task-picker,.essay-picker{flex:1 1 260px}.duration-group{flex:1 1 345px}}
+@media(max-width:700px){.topbar{height:62px;padding:0 20px}.top-note{display:none}main{width:min(100% - 28px,560px);margin-top:30px}.heading-row{display:block}.intro{margin-top:11px}.toolbar{align-items:flex-start;flex-direction:column;padding:12px}.essay-picker,.task-picker{width:100%}.essay-picker select,.task-picker select{max-width:none;flex:1;min-width:0}.mode-group,.duration-group{width:100%;flex-wrap:wrap}.duration-group input[type=range]{flex:1;min-width:110px}.duration-help{width:100%;margin-left:58px}.control-label{min-width:50px}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{min-height:82px;padding:12px 14px}.stat-value{margin-top:7px;font-size:24px}.essay-head{padding:19px 17px 15px}.essay-title{font-size:19px}.essay-details{flex-direction:column;gap:5px}.passage-wrap{padding:16px 16px 12px}.passage{max-height:170px;padding:13px;font-size:13px}.input-area{padding:0 16px 16px}textarea{min-height:118px;font-size:13px}.card-footer{align-items:stretch;flex-direction:column;padding:14px 16px}.actions{justify-content:flex-end}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+<style>
+.essay-strategy{margin-top:12px;padding:13px 15px;color:#42564a;background:#f1f6f1;border:1px solid #e0ebe2;border-radius:10px;font-size:12px;line-height:1.75}.strategy-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.strategy-heading strong{color:var(--green);font-size:12px}.strategy-heading span{color:var(--muted);font-size:10px}.essay-strategy ul{margin:7px 0 0;padding-left:19px}.essay-strategy li+li{margin-top:3px}
+.passage,textarea{font-size:var(--typing-font-size,14px)}
+.passage-tools{display:flex;align-items:center;gap:16px}.font-control{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px}.font-control label{white-space:nowrap}.font-control input{width:96px;accent-color:var(--green)}.font-control output{min-width:31px;color:var(--green);font-variant-numeric:tabular-nums}.font-step{width:23px;height:23px;padding:0;color:var(--green);background:#f4f7f4;border:1px solid var(--line);border-radius:6px;font-size:14px;line-height:1}.comparison-message{margin-top:8px;font-size:12px}.comparison-message.improved{color:#245c48}.comparison-message.regressed{color:#a3483f}.comparison-message.neutral{color:#68756d}.effect-layer{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .15s ease}.effect-layer.active{opacity:1}.effect-layer canvas{display:block;width:100%;height:100%}
+@media(max-width:700px){.passage-top{align-items:flex-start;flex-direction:column;gap:8px}.passage-tools{width:100%;flex-wrap:wrap;justify-content:space-between;gap:8px}.font-control{gap:4px}.font-control input{width:auto;min-width:70px;flex:1}.passage-hint{font-size:10px}}
+</style>
+<style>
+:root{--ink:#202a32;--muted:#66727a;--line:#d9d6ce;--paper:#fffdf8;--canvas:#efede7;--green:#315d78;--green-dark:#23465e;--green-soft:#e9f0f3;--orange:#c58a43;--red:#b34e42;--shadow:none}
+body{background:var(--canvas)}
+.topbar{background:var(--paper);border-bottom-color:#d6d2c8}
+.brand-mark{background:var(--green);border-radius:6px;font-family:Georgia,"Times New Roman",serif;font-size:17px}
+.top-note{color:#53636e;font-size:12px}
+.toolbar{border-radius:9px;box-shadow:none}
+.stats{gap:0;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:9px}
+.stat{background:transparent;border:0;border-left:1px solid var(--line);border-radius:0;box-shadow:none}
+.stat:first-child{border-left:0}
+.stat-icon{display:none}
+.practice-card{border-radius:11px;box-shadow:none}
+.essay-head{background:var(--paper)}
+.essay-title{color:#1f303c}
+.prompt{background:#f4f1e9;border-left-color:var(--orange)}
+.essay-strategy{background:#f1f4f3;border-color:#dbe3e3;border-left:3px solid var(--green);border-radius:4px}
+.task-visual{border-radius:6px}
+.passage{color:#4d5b63;background:#f8f6f0;border-color:#e4dfd4;border-radius:6px}
+.passage .upcoming{color:#7d8587}
+textarea{border-radius:6px;border-color:#d8d5cc}
+.result{border-radius:6px}
+.btn,.font-step{border-radius:6px}
+.btn-primary{background:var(--green);border-color:var(--green)}
+.btn-primary:hover{background:var(--green-dark);border-color:var(--green-dark)}
+@media(max-width:700px){.stat:nth-child(3){border-left:0;border-top:1px solid var(--line)}.stat:nth-child(4){border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">练</span><span>IELTS TYPE<small>WRITING PRACTICE</small></span></div><div class="top-note">逐字练习 · 成绩仅保存在本机</div></header>
+<main>
+  <div class="heading-row"><div><div class="eyebrow">IELTS writing practice</div><h1>雅思打字练习</h1></div><p class="intro">选择题目后逐字输入，查看速度、准确率与完成进度。</p></div>
+  <section class="toolbar" aria-label="练习设置">
+    <div class="task-picker"><label for="taskFilter">考试部分</label><select id="taskFilter" aria-label="筛选考试部分"><option value="all">全部任务</option><option value="academic1">Task 1 · Academic 图表报告</option><option value="general1">Task 1 · General 书信</option><option value="task2">Task 2 · 议论文</option></select></div>
+    <div class="essay-picker"><label for="essaySelect">选择题目</label><select id="essaySelect" aria-label="选择练习题目"></select></div>
+    <div class="mode-group segmented" role="group" aria-label="练习模式"><span class="control-label">练习模式</span><button class="active" type="button" data-mode="timed" aria-pressed="true">限时练习</button><button type="button" data-mode="full" aria-pressed="false">全文练习</button></div>
+    <div class="duration-group" role="group" aria-label="限时练习时长"><label class="control-label" for="durationRange">限时长度</label><input id="durationRange" type="range" min="0" max="12" step="1" value="0" list="durationMarks" aria-valuetext="1分钟"><datalist id="durationMarks"><option value="0" label="1"></option><option value="1" label="5"></option><option value="2" label="10"></option><option value="3" label="15"></option><option value="4" label="20"></option><option value="5" label="25"></option><option value="6" label="30"></option><option value="7" label="35"></option><option value="8" label="40"></option><option value="9" label="45"></option><option value="10" label="50"></option><option value="11" label="55"></option><option value="12" label="60"></option></datalist><output class="duration-value" id="durationValue" for="durationRange">1 分钟</output><span class="duration-help">每档 +5 分钟 · 最长 60 分钟</span></div>
+  </section>
+  <section class="stats" aria-label="练习统计">
+    <div class="stat timer-stat" id="timerCard"><div class="stat-label">剩余时间 <span class="stat-icon" aria-hidden="true">◷</span></div><div class="stat-value" id="timer">01:00</div></div>
+    <div class="stat"><div class="stat-label">打字速度 <span class="stat-icon" aria-hidden="true">↗</span></div><div class="stat-value" id="wpm">0<span>WPM</span></div></div>
+    <div class="stat"><div class="stat-label">正确率 <span class="stat-icon" aria-hidden="true">◎</span></div><div class="stat-value" id="accuracy">100<span>%</span></div></div>
+    <div class="stat"><div class="stat-label">已输入字符 <span class="stat-icon" aria-hidden="true">⌨</span></div><div class="stat-value" id="typedCount">0<span>字符</span></div></div>
+  </section>
+  <section class="practice-card" aria-label="打字练习">
+    <div class="essay-head">
+      <div class="essay-meta"><span class="tag" id="taskBadge">TASK 2</span><span id="essayType">观点讨论 · 社交媒体</span><span class="ai-badge">此文章由 AI 生成 · 目标 Band 7+</span></div>
+      <h2 class="essay-title" id="essayTitle">The impact of social networking sites</h2>
+      <div class="prompt"><strong>题目要求 · <span id="promptOrigin">公开题目</span></strong><span id="essayQuestion">Many people believe that social networking sites (such as Facebook) have had a huge negative impact on both individuals and society. To what extent do you agree?</span></div>
+      <section class="essay-strategy" aria-labelledby="strategyTitle">
+        <div class="strategy-heading"><strong id="strategyTitle">Band 7+ 写作思路与技巧</strong><span>参考思路，灵活展开</span></div>
+        <ul id="essayStrategy"></ul>
+      </section>
+      <div class="task-visual" id="taskVisual" hidden></div>
+      <div class="essay-details"><span>练习文 <b id="wordCount">0</b> 词 · <span id="wordGuidance">至少 250 词</span></span><span>题目/题型参考：<a id="essaySource" href="https://ieltsliz.com/ielts-sample-essay/" target="_blank" rel="noopener noreferrer">IELTS Liz · Band 9 Sample Essay ↗</a></span></div>
+    </div>
+    <div class="passage-wrap"><div class="passage-top"><span class="passage-label">对照范文</span><div class="passage-tools"><span class="passage-hint">逐字跟打 · 可使用退格键修改 · 不支持粘贴</span><div class="font-control"><label for="fontSizeRange">字号</label><button class="font-step" type="button" id="fontSmaller" aria-label="缩小字号">−</button><input id="fontSizeRange" type="range" min="12" max="24" step="1" value="14" aria-label="同步调整范文和输入框字号"><button class="font-step" type="button" id="fontLarger" aria-label="放大字号">+</button><output id="fontSizeValue" for="fontSizeRange">14px</output></div></div></div><div class="passage" id="passage" aria-label="范文对照文本"></div></div>
+    <div class="input-area"><div class="input-head"><label for="typingInput">你的输入</label><span class="input-status"><span class="status-dot" id="statusDot"></span><span id="statusText">等待开始</span></span></div><textarea id="typingInput" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="点击这里或按任意键开始输入范文…" aria-label="在此输入范文"></textarea></div>
+    <div class="card-footer">
+      <div class="progress-block"><div class="progress-copy"><span>练习进度</span><strong>已输入 <span id="completedWords">0</span> / 全文 <span id="totalWords">0</span> 词 · 剩余 <span id="remainingCount">0</span> 字符</strong></div><div class="progress-track" role="progressbar" aria-label="练习进度（词数）" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div></div>
+      <div class="actions"><button class="btn" type="button" id="resetButton">重新开始</button><button class="btn btn-primary" type="button" id="startButton">开始练习 <span aria-hidden="true">→</span></button></div>
+    </div>
+  </section>
+  <div class="result" id="result" role="status" aria-live="polite"></div>
+  <p class="footnote">题型参考 IELTS Liz 的公开 Task 1 / Task 2 题型说明和范例。题目如未对应到可公开核实的历年原题，会标注“AI 生成”；练习正文由 AI 按 Band 7+ 目标写作要求生成，不代表官方评分，也非来源范文转载。Task 1 建议至少 150 词，Task 2 至少 250 词。成绩仅保存在当前浏览器。<br><a href="https://ieltsliz.com/ielts-sample-chart-for-writing-task-1/" target="_blank" rel="noopener noreferrer">Academic Task 1 图表练习库 ↗</a> · <a href="https://ieltsliz.com/ielts-sample-letters-for-writing-task-1/" target="_blank" rel="noopener noreferrer">General Task 1 书信练习库 ↗</a> · <a href="https://ieltsliz.com/100-ielts-essay-questions/" target="_blank" rel="noopener noreferrer">Task 2 常见及历年题目汇总 ↗</a><br>WPM 按每 5 个正确字符折算为 1 词。</p>
+</main>
+<div class="effect-layer" id="effectLayer" aria-hidden="true"><canvas id="effectCanvas"></canvas></div>
+<script>
+(function(){
+"use strict";
+const firstSample=`Social networking sites have become a routine part of modern life, connecting people across cities and continents. Although these platforms can weaken some local relationships, I believe their overall effect on individuals is largely positive, while their influence on communities depends on how they are used.
+
+For individuals, online networks make it easier to maintain meaningful relationships over long distances. A student who moves abroad, for example, can remain involved in family life through regular messages and video calls. These platforms also help people discover communities built around shared interests, health concerns or professional goals. Such connections can be especially valuable to those who feel isolated in their immediate surroundings.
+
+Nevertheless, there are genuine reasons to worry about the effect on local communities. When people spend their free time scrolling through distant acquaintances' updates, they may have fewer conversations with neighbours and less involvement in local events. Online communication can also encourage users to compare their everyday lives with carefully selected images posted by others. If people treat these networks as a replacement for meeting in person, trust and a sense of belonging may gradually decline.
+
+The consequences, however, are not inevitable. Community groups can use social media to organise neighbourhood projects, share useful information and invite residents to meet face to face. Individuals can also set limits on screen time and make a deliberate effort to stay connected with people nearby. In this way, digital communication can support rather than displace relationships in the real world.
+
+In conclusion, social networking sites can bring individuals closer to friends and interest groups, but excessive use may weaken local ties. Their impact on society therefore depends less on the technology itself than on whether people use it to complement, rather than replace, direct contact.`;
+const essays=[
+{id:"social",label:"社交媒体 · 观点讨论",title:"The impact of social networking sites",type:"观点讨论 · 社交媒体",question:"Many people believe that social networking sites (such as Facebook) have had a huge negative impact on both individuals and society. To what extent do you agree?",sourceTitle:"IELTS Liz · Social Media Sample Essay",sourceUrl:"https://ieltsliz.com/ielts-sample-essay/",passage:firstSample},
+{id:"health",label:"健康 · 观点讨论",title:"Physical education and public health",type:"观点讨论 · 健康",question:"The growing number of overweight people is putting a strain on the health care system. Some people think the best way to deal with this problem is to introduce more physical education lessons in the school curriculum. To what extent do you agree or disagree?",sourceTitle:"IELTS Liz · Health Opinion Essay",sourceUrl:"https://ieltsliz.com/ielts-agree-disagree-essay-sample-answer/",passage:`The rising number of people who are overweight has placed a growing burden on health services. Some argue that schools should respond by providing more physical education. I agree that regular activity at school can help prevent obesity, although it should be combined with lessons about food and support from families.
+
+Increasing the amount of time children spend exercising can establish healthy routines before sedentary habits become difficult to change. Many pupils spend most of the day sitting in class and then continue to use screens at home. If schools offer enjoyable activities such as team sports, swimming or dance, children can improve their fitness while discovering forms of exercise they may continue as adults. These lessons can also teach cooperation and confidence, benefits that extend beyond physical health.
+
+However, exercise alone cannot solve the problem. A child who is active for a few hours each week may still gain weight if their daily diet contains too many highly processed foods and sugary drinks. Schools should therefore explain how to choose balanced meals and make nutritious options available in cafeterias. Parents and local authorities also have a role: families can encourage outdoor activities, while governments can make parks safer and make healthy food more affordable and easier to access.
+
+It is equally important that physical education should be inclusive. Pupils have different abilities, and lessons focused only on competitive sports may discourage those who feel less confident. A range of activities, with an emphasis on participation and gradual improvement, is more likely to help every student.
+
+In conclusion, additional physical education is a valuable part of preventing obesity because it makes activity a normal part of young people's lives. Nevertheless, its impact will be limited unless schools, families and communities also promote good nutrition and accessible opportunities to exercise.`},
+{id:"language",label:"语言 · 利弊分析",title:"The benefits and costs of a global language",type:"利弊分析 · 语言与文化",question:"The development of tourism contributed to English becoming the most prominent language in the world. Some people think this will lead to English becoming the only language to be spoken globally. What are the advantages and disadvantages of having one language in the world?",sourceTitle:"IELTS Liz · Advantages and Disadvantages Essay",sourceUrl:"https://ieltsliz.com/ielts-advantage-disadvantage-model-essay/",passage:`As international travel and trade have expanded, English has become a common language in many parts of the world. Some people believe that one language may eventually be used everywhere. This development could make communication easier, but the disappearance of other languages would carry serious cultural costs.
+
+A shared language would offer practical advantages. Travellers could ask for directions, handle emergencies and learn about local services without needing a translator. In business, employees from different countries could exchange information more quickly, potentially reducing misunderstandings and the expense of translation. A common language could also make scientific research and educational resources more accessible to people who otherwise face language barriers.
+
+However, a language is more than a tool for exchanging facts. It contains stories, humour and ways of describing the world that have developed over generations. If smaller languages stopped being taught, communities could lose access to traditional knowledge and a strong part of their identity. This loss would affect not only older people who speak those languages but also younger generations, who might have fewer ways to connect with their history.
+
+There is also no need to choose between international communication and local languages. Schools can teach a widely used second language while continuing to support students' mother tongues. Technology can assist translation, and governments can fund local media, books and cultural programmes. These measures allow people to communicate across borders without requiring every community to speak in the same way.
+
+In conclusion, a global language could improve cooperation in travel, education and commerce. Nevertheless, allowing it to replace all other languages would reduce cultural diversity. The most sensible goal is widespread multilingualism, in which a common language connects people while local languages remain valued and protected.`},
+{id:"crime",label:"犯罪 · 原因与解决方案",title:"Reducing repeat offending",type:"原因与解决方案 · 犯罪",question:"Many offenders commit more crimes after serving their first punishment. Why is this happening, and what measures can be taken to tackle this problem?",sourceTitle:"IELTS Liz · Crime and Punishment Model Essay",sourceUrl:"https://ieltsliz.com/ielts-solution-essay-band-9-model-answer/",passage:`When people return to crime after completing a sentence, both public safety and confidence in the justice system are affected. Repeat offending often reflects a difficult transition back into ordinary life, rather than a single cause. Effective responses should prepare people for release and provide practical support once they are outside prison.
+
+One major obstacle is that a prison sentence may not address the factors that contributed to an offence. People who leave without education, job skills or treatment for addiction can face the same pressures as before, but with fewer options. Finding work is also challenging because employers may be reluctant to hire someone with a criminal record. Without a legal income or stable accommodation, former prisoners can become isolated and may return to familiar, harmful networks.
+
+Prisons can reduce these risks by offering recognised qualifications, vocational training and counselling. Programmes should be linked to real local employment so that participants can use their skills after release. Support should also continue in the community. A case worker could help a person arrange housing, access healthcare and meet the conditions of supervision. Employers who provide fair opportunities could receive guidance or incentives, while mentors can help individuals build reliable relationships.
+
+These measures are not a substitute for appropriate punishment. Rather, they make it more likely that a sentence will lead to safer behaviour in the future. Programmes should be evaluated carefully, and support should be tailored to the individual's needs instead of applying the same solution to everyone.
+
+In conclusion, inadequate rehabilitation and limited opportunities after release are important reasons why some offenders commit further crimes. Practical training in prison, followed by coordinated help with work and housing, can improve reintegration and reduce the likelihood of reoffending.`},
+{id:"university",label:"教育与就业 · 双边讨论",title:"Degrees, experience and career success",type:"双边讨论 · 教育与就业",question:"Completing university education is thought by some to be the best way to get a good job. On the other hand, other people think that getting experience and developing soft skills is more important. Discuss both sides and give your opinion.",sourceTitle:"IELTS Liz · Discussion Essay: Work",sourceUrl:"https://ieltsliz.com/ielts-discussion-essay-model-answer/",passage:`People disagree about whether a university degree or practical experience is the best route to a good career. Both can help a person become a strong candidate, but their value depends on the type of work. In my view, formal education is essential for some professions, while experience and interpersonal abilities are equally important in many others.
+
+A degree gives students structured knowledge and a recognised qualification. Fields such as medicine, engineering and law require extensive specialist training, and employers need evidence that applicants have learned the relevant theory. University can also develop research, analysis and communication skills. For young people entering a competitive job market, a qualification may help them secure an interview and provide a foundation for later professional development.
+
+Nevertheless, academic knowledge does not automatically prepare someone for the daily demands of a workplace. Experience allows applicants to show that they can solve practical problems, meet deadlines and work with colleagues or customers. These abilities are particularly valuable in areas such as sales, hospitality and project management, where listening, negotiation and adaptability can matter as much as technical knowledge. A person who has completed internships or apprenticeships may therefore be more prepared than a graduate with no workplace exposure.
+
+The strongest preparation often combines both routes. Universities can include placements and real projects in their courses, while employers can offer training that helps staff gain formal qualifications. This approach gives learners theoretical understanding as well as a chance to apply it.
+
+In conclusion, a degree is a necessary entry requirement for certain specialist careers, but experience and soft skills are crucial in many occupations. Rather than treating education and practical ability as alternatives, students and employers should find ways to develop them together.`},
+{id:"school",label:"学校科目 · 观点讨论",title:"A broad education or early specialisation?",type:"观点讨论 · 学校教育",question:"Some people think that teenagers should concentrate on all subjects at school. Others believe that teenagers should focus on the subjects they are best at or most interested in. To what extent do you agree?",sourceTitle:"IELTS Liz · Education: School Subjects",sourceUrl:"https://ieltsliz.com/ielts-essay-question-answer-june-2018/",passage:`There is debate about whether teenagers should study a wide range of school subjects or concentrate on the ones they enjoy and perform well in. I believe students need a broad education when they are young, but should gradually be allowed to specialise as they approach adulthood.
+
+Studying several subjects helps teenagers discover interests and abilities they may not yet recognise. A pupil who initially finds science difficult might become engaged by a practical project, while art or music can reveal strengths that are not measured by traditional exams. A balanced timetable also gives students essential knowledge for everyday life. Numeracy, communication, history and physical education all contribute to informed decisions and healthy participation in society.
+
+At the same time, requiring older teenagers to devote equal attention to every subject can be inefficient. By mid-adolescence, many students have developed clearer goals. Someone hoping to study architecture, for instance, may benefit from spending additional time on mathematics and design, whereas a future language student may wish to focus on literature. Allowing deeper study can improve motivation and give students a more realistic preparation for university or vocational training.
+
+Specialisation should not mean abandoning every other area of learning. Schools can maintain a core curriculum in subjects such as language, mathematics and citizenship, while offering choice in the remaining timetable. Guidance from teachers can help students make decisions based on both their interests and future opportunities, rather than short-term exam results alone.
+
+In conclusion, teenagers should first receive a broad foundation that helps them understand their abilities and the world around them. As they grow older, a flexible curriculum should let them focus more strongly on selected subjects without losing access to essential knowledge.`},
+{id:"happiness",label:"幸福与金钱 · 双问题",title:"Can money buy happiness?",type:"双问题 · 幸福与生活",question:"Some people think that money is one of the most essential factors in promoting happiness. Do you think people can be happy without much money? What other factors contribute towards happiness?",sourceTitle:"IELTS Liz · Direct Questions Essay: Happiness",sourceUrl:"https://ieltsliz.com/ielts-model-essay-score-9/",passage:`Money can make daily life more comfortable, but it does not guarantee that a person will feel fulfilled. I believe people can be happy without great wealth if their basic needs are met, and that close relationships, meaningful activity and good health are also important sources of wellbeing.
+
+Income matters because it gives people access to essentials such as housing, food and healthcare. When someone cannot afford these necessities, financial stress can affect sleep, relationships and the ability to plan for the future. However, once a reasonable level of security has been achieved, additional possessions may bring only temporary satisfaction. People can enjoy simple routines, friendships and time outdoors without spending large sums.
+
+Supportive relationships are one of the strongest influences on happiness. Friends and family can offer encouragement during difficult periods and make ordinary experiences more enjoyable. A sense of purpose also matters. People may find meaning through caring for others, learning a skill or doing work that contributes to their community, even when it is not highly paid. These sources of satisfaction are built over time and cannot simply be purchased.
+
+Health and personal freedom play a role as well. Having the time and ability to make choices, exercise, rest and pursue interests can improve quality of life. Governments can support this by ensuring access to healthcare, safe public spaces and education, rather than measuring social progress only through income.
+
+In conclusion, money is important when it protects people from hardship, but high earnings alone cannot ensure happiness. Strong relationships, purposeful activity and physical and mental health can give people a fulfilling life even when their material wealth is modest.`},
+{id:"games",label:"科技 · 双问题",title:"Why are adults playing more computer games?",type:"双问题 · 科技与休闲",question:"More and more adults are playing computer games. Why is this happening? Is it a positive or negative trend?",sourceTitle:"IELTS Liz · Two Questions: Technology",sourceUrl:"https://ieltsliz.com/ielts-model-essay-two-questions/",passage:`Computer games are no longer seen as entertainment only for children, and adults now play them in growing numbers. This change is partly due to better technology and easier access to games. Overall, I consider it a positive trend when gaming is enjoyed in moderation, although excessive play can create problems.
+
+Modern games are more varied and convenient than they were in the past. People can play a short puzzle on a phone during a break or join friends in a complex online game from home. Many titles offer challenging stories, strategy and social interaction, which can appeal to adults who want to relax after work. Gaming is also more socially accepted, and streaming platforms have made it a common topic of conversation.
+
+There can be benefits to this hobby. Games that involve planning or problem-solving may encourage players to think flexibly, and cooperative games provide a way to spend time with friends who live far away. For some adults, a short gaming session is an affordable form of leisure that helps them switch off from work-related stress.
+
+However, problems arise when gaming displaces sleep, exercise or responsibilities. Spending long periods sitting can harm physical health, while competitive online environments may lead to frustration or conflict. Adults should therefore set limits, take breaks and choose activities that fit around their commitments. Game designers and platforms can also provide clear tools for managing play time.
+
+In conclusion, adults are attracted to games because they are accessible, sophisticated and often social. Gaming can be an enjoyable and mentally engaging pastime, provided that it remains one part of a balanced life rather than taking the place of exercise, rest or personal relationships.`}
+,
+{id:"ebooks-outweigh",task:"task2",minWords:250,promptOrigin:"公开题目",label:"电子书 · 利弊权衡",title:"Do the advantages of e-books outweigh the drawbacks?",type:"利弊权衡 · 科技与阅读",question:"In recent years, more and more people are choosing to read e-books rather than paper books. Do the advantages outweigh the disadvantages?",sourceTitle:"IELTS Liz · Outweigh Essay Question",sourceUrl:"https://ieltsliz.com/do-the-advantages-outweigh-the-disadvantages/",passage:`Digital books have become a popular alternative to printed publications. Although reading on a screen can cause some difficulties, I believe the greater convenience and accessibility of e-books outweigh these disadvantages for most readers.
+
+The main benefit is that a single lightweight device can store a large personal library. This is especially useful for students and travellers, who can carry textbooks or novels without filling a bag with heavy volumes. Electronic books can also be purchased and downloaded immediately, which is valuable for people who live far from a bookshop or need a particular title quickly. Adjustable font size and built-in dictionaries may further support readers with visual needs or those studying a new language.
+
+There are, however, legitimate concerns. Reading for a long time on a bright screen may cause eye strain, and digital devices can distract users with notifications or other applications. In addition, some rare or specialist publications are not available electronically. Printed books also provide a reading experience that many people find more comfortable and memorable.
+
+These drawbacks can be reduced through sensible choices. Readers can use e-ink screens, adjust lighting, disable notifications and take regular breaks. Libraries and publishers can continue to provide physical copies for works that are difficult to obtain digitally. In practice, people do not need to choose one format exclusively; they can use each where it is most suitable.
+
+In conclusion, e-books have disadvantages, particularly screen fatigue and incomplete catalogues. Nevertheless, their portability, instant access and accessibility make them more beneficial overall, provided that readers manage screen use and retain access to printed books where needed.`},
+{id:"traffic-problems",task:"task2",minWords:250,promptOrigin:"AI 生成练习题",label:"城市交通 · 问题与解决",title:"Traffic congestion in large cities",type:"问题与解决方案 · 城市生活",question:"Traffic congestion is becoming a serious problem in many large cities. What problems does this cause, and what measures could be taken to solve it?",sourceTitle:"IELTS Liz · Solution Essay Types and Questions",sourceUrl:"https://ieltsliz.com/ielts-solution-essay-band-9-model-answer/",passage:`Heavy traffic is a growing feature of urban life. It wastes time, worsens air quality and makes city streets less safe. Governments can reduce these effects by improving public transport and managing road use, while individuals can make more sustainable travel choices.
+
+One major consequence of congestion is the time people lose while travelling to work or school. Long and unpredictable journeys can increase stress and reduce the time available for family, rest and exercise. Traffic also produces pollution because vehicles remain on the road for longer, and this can contribute to respiratory illness. In addition, crowded streets create more opportunities for collisions and can make it difficult for emergency services to reach people quickly.
+
+Cities should make alternatives to driving convenient and reliable. Frequent buses and trains, joined-up ticketing and safe cycling routes can encourage commuters to leave their cars at home. Employers could support flexible schedules or remote work, reducing the number of people travelling at peak times. Where public transport is already strong, congestion charges or limited-access zones can discourage unnecessary car journeys, provided that lower-income residents are not unfairly burdened.
+
+Individuals can also help by sharing rides, walking short distances and planning journeys outside the busiest periods. However, personal choices will have limited effect if affordable alternatives are unavailable, so public investment is essential.
+
+In conclusion, congestion damages quality of life, health and road safety. A combination of better public transport, thoughtful traffic management and practical travel options can reduce these problems more effectively than simply building additional roads.`},
+{id:"academic-bar",task:"academic1",minWords:150,promptOrigin:"AI 生成练习题",label:"Academic · 柱状图",title:"Employment in three sectors",type:"Academic Task 1 · 柱状图",question:"The bar chart compares the percentages of workers employed in agriculture, manufacturing and services in Country A in 2000 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",sourceTitle:"IELTS Liz · Academic Task 1 Bar Chart Model",sourceUrl:"https://ieltsliz.com/ielts-model-bar-chart-band-score-9/",visual:{kind:"bar",caption:"Workers by sector (%)",labels:["Agriculture","Manufacturing","Services"],series:[{name:"2000",values:[30,25,45]},{name:"2020",values:[12,23,65]}],max:70},passage:`The bar chart compares the proportions of workers employed in agriculture, manufacturing and services in Country A in 2000 and 2020.
+
+Overall, services became by far the largest source of employment, while agriculture experienced a substantial decline. Manufacturing changed relatively little over the period.
+
+In 2000, services accounted for 45% of employment, making it the biggest sector. Agriculture was the second-largest employer at 30%, while manufacturing represented one quarter of the workforce. By 2020, the share working in services had risen by 20 percentage points to 65%. This means that almost two thirds of all workers were employed in this sector.
+
+The pattern for agriculture was the opposite. Its proportion fell from 30% to 12%, a decrease of 18 percentage points, leaving it as the smallest of the three sectors. Manufacturing, in contrast, saw only a minor reduction, from 25% to 23%. The combined share of manufacturing and agriculture therefore declined from 55% to 35%.
+
+In summary, employment shifted strongly towards services over the twenty years, whereas agriculture lost a considerable proportion of its workforce and manufacturing remained comparatively stable.`},
+{id:"academic-line",task:"academic1",minWords:150,promptOrigin:"AI 生成练习题",label:"Academic · 折线图",title:"Visitor numbers to a coastal town",type:"Academic Task 1 · 折线图",question:"The line graph shows the number of visitors to a coastal town between 2010 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",sourceTitle:"IELTS Liz · Academic Task 1 Line Graph Model",sourceUrl:"https://ieltsliz.com/ielts-writing-task-1-line-graph-model-score-9/",visual:{kind:"line",caption:"Visitors to the coastal town (thousands)",labels:["2010","2012","2014","2016","2018","2020"],series:[{name:"Visitors",values:[20,25,35,32,45,60]}],max:60},passage:`The line graph illustrates changes in the number of visitors to a coastal town between 2010 and 2020. Figures are given in thousands.
+
+Overall, visitor numbers increased considerably over the period, despite a brief decline in the middle years. The highest figure was recorded in 2020, while the initial total was the lowest.
+
+In 2010, the town received 20,000 visitors. This number rose gradually to 25,000 in 2012, before growing more quickly to 35,000 in 2014. The trend then temporarily reversed: arrivals fell slightly to 32,000 in 2016. However, this decrease was short-lived.
+
+From 2016 onwards, visitor numbers climbed steadily. The total reached 45,000 in 2018, an increase of 13,000 over two years, and continued to rise to 60,000 by 2020. This final figure was three times the level seen at the start of the period.
+
+In summary, the town became increasingly popular with visitors. Apart from a modest dip in 2016, the graph shows continuous growth. The largest two-year rise occurred between 2018 and 2020, when visitor numbers increased by 15,000.`},
+{id:"academic-pie",task:"academic1",minWords:150,promptOrigin:"AI 生成练习题",label:"Academic · 饼图",title:"Household energy use in two years",type:"Academic Task 1 · 饼图",question:"The pie charts show the proportions of household energy use in 2000 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",sourceTitle:"IELTS Liz · Academic Task 1 Pie Chart Model",sourceUrl:"https://ieltsliz.com/ielts-pie-chart-task-1-model-score-9/",visual:{kind:"pie",caption:"Household energy use (%)",labels:["Heating","Water heating","Appliances","Lighting"],groups:[{name:"2000",values:[50,25,15,10]},{name:"2020",values:[40,20,25,15]}]},passage:`The pie charts compare how household energy was used in 2000 and 2020, across four categories.
+
+Overall, heating remained the largest use of energy in both years, although its share declined. Appliances and lighting accounted for a greater proportion in 2020, while water heating became less significant.
+
+In 2000, half of household energy was used for heating. Water heating was the second-largest category at 25%, followed by appliances at 15%. Lighting represented the smallest share, at 10%. Together, the two heating categories made up three quarters of total consumption.
+
+Twenty years later, heating still accounted for the largest proportion, but its figure had fallen by 10 percentage points to 40%. The share for water heating also decreased, from a quarter to one fifth. By contrast, appliance use rose substantially to 25%, making it the second-largest category. Lighting increased more modestly, from 10% to 15%.
+
+Consequently, the combined proportion used for appliances and lighting grew from 25% in 2000 to 40% in 2020. The charts therefore indicate a shift away from heating towards household equipment and illumination.`},
+{id:"academic-table",task:"academic1",minWords:150,promptOrigin:"AI 生成练习题",label:"Academic · 表格",title:"Library visits by age group",type:"Academic Task 1 · 表格",question:"The table shows the average number of library visits per person in four age groups in 2010 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",sourceTitle:"IELTS Liz · Academic Task 1 Table Model",sourceUrl:"https://ieltsliz.com/ielts-table-band-9-model-answer/",visual:{kind:"table",caption:"Average library visits per person",columns:["Age group","2010","2020"],rows:[["Under 18","6","9"],["18–30","8","7"],["31–50","5","6"],["Over 50","3","5"]]},passage:`The table compares the average number of library visits made by people in four age groups in 2010 and 2020.
+
+Overall, visits increased among the youngest and the two older groups, whereas the figure for people aged 18 to 30 fell slightly. The 18–30 group was the most frequent user group in 2010, but those under 18 ranked first by 2020.
+
+In 2010, the 18–30 age group visited libraries most often, averaging eight visits per person. People under 18 made six visits, while the 31–50 group recorded five. Those over 50 were the least frequent visitors, with an average of three visits.
+
+By 2020, the pattern had changed. The under-18 group had risen to nine visits per person, the highest figure in the table. The average for 18–30-year-olds declined by one visit to seven. Meanwhile, people aged 31–50 made six visits, one more than in 2010, and the over-50 group increased from three to five.
+
+The largest rise occurred among people under 18, at three visits per person. Although older adults still visited less frequently than younger users, the gap between the over-50s and the youngest group widened slightly, from three visits in 2010 to four in 2020.
+
+In summary, library use became more frequent among most age groups, with the clearest growth among younger visitors.`},
+{id:"academic-process",task:"academic1",minWords:150,promptOrigin:"AI 生成练习题",label:"Academic · 流程图",title:"How recycled paper is produced",type:"Academic Task 1 · 流程图",question:"The diagram illustrates the process used to recycle waste paper. Summarise the information by selecting and reporting the main features.",sourceTitle:"IELTS Liz · Academic Task 1 Diagram Model",sourceUrl:"https://ieltsliz.com/ielts-diagram-model-answer-score-9/",visual:{kind:"process",caption:"Paper recycling process",steps:["Collection","Sorting","Pulping with water","Ink removal","Pressing and drying","Cutting and packaging"]},passage:`The diagram shows the process by which used paper is recycled and turned into new sheets.
+
+Overall, it is a linear process consisting of six main stages, beginning with the collection of waste paper and ending with the preparation of finished products for distribution. The material is cleaned and reshaped before it is dried.
+
+First, discarded paper is collected from households and businesses. It is then sorted according to its quality, allowing unsuitable material to be removed. The selected paper is mixed with water in a machine until it becomes a soft pulp. At this stage, ink is taken out so that the recycled material is clean enough to be reused.
+
+Next, the pulp is pressed into thin, even sheets. These sheets are then dried to remove the remaining moisture and make them firm. In the final stage, the paper is cut to the required size and packaged for transport or sale.
+
+In summary, recycling paper involves collecting, sorting and cleaning the material before mechanically forming it into new sheets. The finished product is then dried and prepared for use.`},
+{id:"academic-map",task:"academic1",minWords:150,promptOrigin:"AI 生成练习题",label:"Academic · 地图",title:"Changes to Riverside Park",type:"Academic Task 1 · 地图",question:"The maps show changes to Riverside Park between 2000 and the present. Summarise the information by selecting and reporting the main features.",sourceTitle:"IELTS Liz · Academic Task 1 Map Model",sourceUrl:"https://ieltsliz.com/ielts-map-model-answer/",visual:{kind:"maps",caption:"Riverside Park",maps:[{name:"2000",items:["North: Flower garden","Centre: Pond","West: Footpath","East: Picnic area"]},{name:"Present",items:["North: Cafe","Centre: Playground","West: Loop path","East: Picnic area + benches"]}]},passage:`The maps compare the layout of Riverside Park in 2000 with its current arrangement.
+
+Overall, the park has been modernised for recreation. The central pond has been replaced with a children's play area, the footpath has been redesigned as a loop, and the picnic area has been retained with new benches.
+
+In 2000, a pond occupied the centre of the park. A footpath ran along the western side, with a flower garden in the north and a picnic area to the east. These features were relatively separate, and the path did not provide a complete circuit of the grounds.
+
+At present, the central pond has been converted into a playground. The former flower garden has been replaced by a cafe, adding a facility for visitors. The eastern picnic area has been kept, but benches have been installed to make it more comfortable. The footpath has also been redesigned as a loop, giving people access to the different areas and allowing them to walk around the park.
+
+In summary, Riverside Park now offers more family facilities and a connected walking route, while retaining its eastern picnic space.`},
+{id:"academic-mixed",task:"academic1",minWords:150,promptOrigin:"AI 生成练习题",label:"Academic · 组合图表",title:"Commuting methods and average journey time",type:"Academic Task 1 · 组合图表",question:"The bar chart compares commuting methods in 2010 and 2020, while the table gives average journey times in 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",sourceTitle:"IELTS Liz · Academic Task 1 Multiple Charts",sourceUrl:"https://ieltsliz.com/ielts-writing-task-1-multiple-charts/",visual:{kind:"mixed",caption:"Commuting patterns and times",labels:["Car","Bus","Bicycle","Walking"],series:[{name:"2010 share (%)",values:[55,25,10,10]},{name:"2020 share (%)",values:[40,30,20,10]}],max:60,table:{columns:["Mode","Minutes in 2020"],rows:[["Car","35"],["Bus","45"],["Bicycle","22"],["Walking","18"]]}},passage:`The bar chart compares the methods used to travel to work in a city in 2010 and 2020, while the table shows average journey times in 2020.
+
+Overall, travelling by car became less common, whereas bus use and cycling increased. Despite this shift, the car remained the most popular method. Bus journeys took the longest on average, while walking was the quickest.
+
+In 2010, 55% of residents commuted by car. This proportion fell to 40% ten years later. Bus use rose from 25% to 30%, and the share cycling to work doubled from 10% to 20%. Walking remained unchanged at one tenth of commuters.
+
+The 2020 journey-time figures show that bus passengers spent an average of 45 minutes travelling, compared with 35 minutes for car users. By contrast, people who cycled took 22 minutes, while walking required only 18 minutes. Cycling became more popular, while walking's share was unchanged; both modes involved shorter journeys than buses or cars.
+
+In summary, commuting habits shifted away from private cars towards buses and bicycles, while the time required varied considerably by transport mode.`},
+{id:"gt-formal",task:"general1",minWords:170,promptOrigin:"AI 生成练习题",label:"General · 正式投诉信",title:"A complaint about a training course",type:"General Task 1 · 正式书信",question:"You recently attended a professional training course, but you were dissatisfied with it. Write a letter to the course manager. In your letter: explain which parts of the course were unsatisfactory; describe how this affected you; say what you would like the manager to do.",sourceTitle:"IELTS Liz · GT Complaint Letter Model",sourceUrl:"https://ieltsliz.com/ielts-complaint-letter-model/",passage:`Dear Course Manager,
+
+I am writing to express my dissatisfaction with the project management course I attended at your training centre from 12 to 14 May.
+
+The course description promised practical workshops and individual feedback. In reality, most sessions consisted of the instructor reading from slides, and the planned group exercises were cancelled. In addition, several handouts contained outdated information about the software used in the industry. I had enrolled specifically to gain practical experience before applying for a new role, so the lack of hands-on instruction was particularly disappointing.
+
+The course also began late on two mornings because the equipment was not ready. As a result, the final session was shortened and there was no time for participants to ask questions. I travelled from another city and paid for accommodation, so the lost teaching time caused both inconvenience and additional expense.
+
+I would appreciate it if you could review the course content and ensure that future sessions include the advertised practical work. I would also like to request a partial refund or a place on a replacement course that provides the instruction originally promised.
+
+I look forward to hearing how you intend to resolve this matter.
+
+Yours faithfully,
+Jordan Lee`},
+{id:"gt-semiformal",task:"general1",minWords:170,promptOrigin:"AI 生成练习题",label:"General · 半正式请求信",title:"Requesting repairs from a landlord",type:"General Task 1 · 半正式书信",question:"You rent an apartment and there are several problems that need to be fixed. Write a letter to your landlord. In your letter: describe the problems; explain how they are affecting you; say when you would like them repaired.",sourceTitle:"IELTS Liz · GT Letter Types and Samples",sourceUrl:"https://ieltsliz.com/ielts-sample-letters-for-writing-task-1/",passage:`Dear Ms Carter,
+
+I am writing about a few maintenance problems in the apartment at 18 Hill Street. I have been living here for six months and have generally been very comfortable, but these issues now need attention.
+
+First, the kitchen tap has been leaking for about a week. I have placed a bowl underneath it, but water still reaches the cupboard and the wooden panel is beginning to swell. The light in the hallway has also stopped working, which makes the stairs difficult to use safely after dark. Finally, the bedroom window does not close properly, so cold air comes in and street noise is especially noticeable at night.
+
+Would you be able to arrange for a plumber and electrician to visit? It would be helpful if the tap could be repaired first, as I am concerned that the leak may cause further damage. I am available at home on Tuesday and Thursday afternoons next week, and I can make another time work if you let me know in advance.
+
+Thank you for your help. Please contact me when you have arranged a suitable appointment.
+
+Kind regards,
+Alex Morgan`},
+{id:"gt-informal",task:"general1",minWords:170,promptOrigin:"AI 生成练习题",label:"General · 非正式邀请信",title:"Inviting a friend to visit",type:"General Task 1 · 非正式书信",question:"A friend from another country is planning to visit your town. Write a letter to your friend. In your letter: suggest a good time to visit; recommend places to see and things to do; explain where your friend could stay.",sourceTitle:"IELTS Liz · GT Informal Letter Model",sourceUrl:"https://ieltsliz.com/ielts-letter-sample-answer/",passage:`Hi Maya,
+
+It was lovely to hear that you are thinking of coming to Vancouver. You should visit in late June if you can, because the weather is usually mild and the outdoor markets and summer festivals are already running. July is also beautiful, although the city is busier and accommodation can cost more.
+
+There is plenty to do here. We could walk along the seawall in Stanley Park, rent bikes and stop for lunch by the water. I would also take you to Granville Island, where you can try local food and browse the artists' studios. If you have an extra day, a short trip to the mountains gives you a great view of the city.
+
+You are welcome to stay in our spare room. It is not huge, but it is comfortable, and the train station is a few minutes away. If you would prefer your own space, there is a small guesthouse near our neighbourhood that several friends have enjoyed. I can check the dates and help you book it.
+
+Let me know when you are likely to arrive and how long you can stay. I am already looking forward to showing you around!
+
+Best wishes,
+Sam`},
+];
+const essayStrategies={
+social:[
+"立场要直接回应“在多大程度上同意”：可区分个人与社会层面的影响，说明你的总体判断，而不是只写利弊清单。",
+"主体段按“个人收益—社区风险”展开，用远距离联系、邻里互动等具体例子解释影响如何产生。",
+"避免把相关性写成必然因果；结尾回扣“使用方式决定影响”，保持与引言立场一致。"
+],
+health:[
+"开头明确表态：学校体育有帮助，但不是解决超重问题的唯一办法。",
+"先解释规律运动如何建立健康习惯，再讨论饮食、家庭和公共环境等限制因素，确保论证紧扣题目。",
+"建议应回应前文原因，例如增加多样且包容的体育活动、提供营养教育；避免声称体育课单独就能解决肥胖。"
+],
+language:[
+"采用利弊分析结构：先说明共同语言带来的便利，再讨论单一语言可能造成的文化损失。",
+"每个观点都用具体场景展开，如跨国沟通与地方语言承载的历史、身份；不要只罗列抽象好处和坏处。",
+"区分“广泛使用共同语”和“所有其他语言消失”，并在结论中提出有平衡的判断。"
+],
+crime:[
+"把原因聚焦在缺乏改造支持、出狱后就业与住房困难等因素，并解释它们如何增加再犯风险。",
+"让对策与原因一一对应：职业培训和辅导对应技能缺口，社区个案支持对应住房、医疗和就业障碍。",
+"避免只提出更严厉惩罚；题目问的是再犯原因及应对措施，重点应放在预防和重新融入社会。"
+],
+university:[
+"开头同时呈现学历与经验两方，并给出清晰观点：哪条路径更重要取决于职业类型。",
+"分别论证学位对专业准入的价值、实践经历与软技能对工作表现的帮助，配以匹配的职业例子。",
+"结尾综合两方，说明实习、学徒或职场培训如何把理论学习和实际能力结合起来。"
+],
+school:[
+"明确回应“在多大程度上”：可主张低年级先打基础，年龄增长后逐步增加选课和专攻空间。",
+"分别解释广泛学习的探索价值与高年级专注兴趣的收益，并用具体学科或升学目标举例。",
+"提出核心课程加选修课程的折中方案，避免把“所有科目同等投入”和“完全放弃其他学科”写成二选一。"
+],
+happiness:[
+"两问都要明确作答：收入满足基本需求后，人可以不富有而快乐；再说明其他幸福来源。",
+"可将基本经济保障与亲友关系、目标感、健康分开论证，并解释它们怎样改善生活体验。",
+"避免只罗列名词；用一两句具体说明因果，同时承认贫困带来的压力，不把金钱说成毫无作用。"
+],
+games:[
+"引言同时回答“为什么”和“趋势好坏”：原因可写设备普及、游戏类型丰富和社交功能，并给出有条件的判断。",
+"先解释成人参与的原因，再权衡休闲、社交等益处与久坐、挤占睡眠等风险。",
+"用“适度时有益、过度时有害”限定观点，并在结尾回扣平衡，而不是把原因段写成利弊段。"
+],
+"ebooks-outweigh":[
+"在引言和结论都清楚回答“优点是否大于缺点”，避免只分别列出两边而不作比较。",
+"比较便利性、可及性等主要优势与屏幕疲劳、分心等缺点的影响范围和严重程度，支持你的权衡。",
+"承认纸书仍有价值，再提出阅读器、关闭通知等缓解办法；让步时不要改变全文立场。"
+],
+"traffic-problems":[
+"按“交通造成的问题—可行措施”组织主体段，明确覆盖题目两部分。",
+"把措施与问题对应起来：可靠公共交通减少开车需求，错峰或交通管理缓解高峰拥堵；说明实际作用。",
+"加入可负担性等限制条件，避免只罗列政策名称，也避免偏离题目讨论无关的城市问题。"
+],
+"academic-bar":[
+"概述最显著趋势：服务业占比上升、农业下降、制造业变化较小；不要在概述中塞入所有数字。",
+"先改写题目，再用概述总结趋势；细节段对比两年数据，并突出服务业成为最大行业。",
+"用百分点描述百分比变化（如下降18个百分点），准确引用关键值，不写个人观点或原因猜测。"
+],
+"academic-line":[
+"概述总体上升、中途短暂回落以及期末最高值，优先指出主要趋势。",
+"按阶段描述早期增长、短暂下降和后期回升，选取关键年份作比较，不必逐点机械复述。",
+"注明单位为“千人”，准确比较增幅；使用多样的趋势动词，避免把变化原因写成图表事实。"
+],
+"academic-pie":[
+"先概述最大类别及其变化，再指出上升和下降的类别，突出整体结构变化。",
+"细节段比较两年比例，可把相关类别合并说明；使用百分比或百分点，确保数字与图表一致。",
+"只报告数据所示内容，不推测家庭行为变化的原因，也不加入个人评价。"
+],
+"academic-table":[
+"概述整体方向和例外：未成年人及两个较年长组上升，18–30岁组下降；同时准确指出年度排名变化。",
+"按年份或年龄组归纳数据，比较最高、最低和变化幅度，避免逐行抄表。",
+"统一写清单位是“每人平均到访次数”，用具体数字支持比较，不猜测图书馆使用变化的原因。"
+],
+"academic-process":[
+"开头改写流程主题，概述这是一个线性过程，并点明起点和终点。",
+"按流程顺序分段描述，适当使用被动语态和顺序连接词；把相关步骤合并，避免逐项生硬列点。",
+"严格依据图示，不补写未展示的设备、原因或效果；关键步骤和顺序都要覆盖。"
+],
+"academic-map":[
+"概述最重要的变化：中央池塘被游乐场取代、花园改为咖啡馆、步道形成环线，同时点出保留区域。",
+"按方位或“过去—现在”组织细节，明确北、东、西、中心等位置，帮助读者建立空间关系。",
+"用过去时和现在时区分变化，说明设施被替换或保留；不要臆测改造原因。"
+],
+"academic-mixed":[
+"概述通勤方式的变化和出行时间的主要差异，确保柱状图与表格都得到回应。",
+"可先比较2010与2020的比例，再归纳2020各方式耗时；突出汽车仍最常见、公交最慢、步行最快。",
+"分别核对百分比和分钟数，避免遗漏表格或把步行比例说成上升。"
+],
+"gt-formal":[
+"使用正式称呼和结尾，开篇说明写信目的，保持礼貌、客观的投诉语气。",
+"逐项覆盖题目三点：哪些内容不满意、造成的影响、希望经理采取什么行动；每项都给具体细节。",
+"把解决请求写清楚（如复核课程、退款或补课），避免过度情绪化或含糊要求。"
+],
+"gt-semiformal":[
+"使用尊重但自然的半正式语气；称呼、结尾要与房东关系相符。",
+"按问题逐项说明故障及实际影响，例如漏水对橱柜的影响、灯坏后的安全问题。",
+"明确希望维修的时间和可预约时段，并礼貌提出具体安排，确保回应所有提示点。"
+],
+"gt-informal":[
+"采用亲切自然的语气，像写给熟悉的朋友；开头承接对方来信，结尾表达期待。",
+"清楚建议适合来访的时间，并用具体活动和地点让行程建议可执行。",
+"说明住宿选择及安排，最后询问日期或停留时间，确保三个提示点都得到回应。"
+]
+};
+let currentEssay=essays[0],sample=currentEssay.passage;
+const input=document.getElementById("typingInput"),passage=document.getElementById("passage"),timerDisplay=document.getElementById("timer"),wpmDisplay=document.getElementById("wpm"),accuracyDisplay=document.getElementById("accuracy"),typedDisplay=document.getElementById("typedCount"),completedWordsDisplay=document.getElementById("completedWords"),remainingDisplay=document.getElementById("remainingCount"),totalWordsDisplay=document.getElementById("totalWords"),progressFill=document.getElementById("progressFill"),progressBar=document.querySelector('[role="progressbar"]'),statusText=document.getElementById("statusText"),statusDot=document.getElementById("statusDot"),startButton=document.getElementById("startButton"),resetButton=document.getElementById("resetButton"),result=document.getElementById("result"),timerCard=document.getElementById("timerCard"),essaySelect=document.getElementById("essaySelect"),taskFilter=document.getElementById("taskFilter"),taskVisual=document.getElementById("taskVisual"),durationRange=document.getElementById("durationRange"),durationValue=document.getElementById("durationValue"),modeButtons=Array.from(document.querySelectorAll("[data-mode]"));
+const fontSizeRange=document.getElementById("fontSizeRange"),fontSizeValue=document.getElementById("fontSizeValue"),fontSmaller=document.getElementById("fontSmaller"),fontLarger=document.getElementById("fontLarger"),effectLayer=document.getElementById("effectLayer"),effectCanvas=document.getElementById("effectCanvas");
+const durationOptions=[1,5,10,15,20,25,30,35,40,45,50,55,60];
+let mode="timed",duration=60,remainingSeconds=duration,startedAt=null,timerId=null,finished=false;
+let effectFrame=0;
+const library=essays.filter(function(essay,index){return essays.findIndex(function(candidate){return candidate.id===essay.id})===index});
+function taskGroup(essay){return essay.task||"task2"}
+function renderStrategy(essay){
+  const strategies=essayStrategies[essay.id];
+  if(!strategies)throw new Error("Missing writing strategy for essay: "+essay.id);
+  const list=document.getElementById("essayStrategy");
+  list.replaceChildren();
+  strategies.forEach(function(text){const item=document.createElement("li");item.textContent=text;list.appendChild(item)});
+}
+function setFontSize(value){
+  const size=Number(value);
+  if(!Number.isInteger(size)||size<12||size>24)throw new Error("Typing font size must be between 12px and 24px.");
+  fontSizeRange.value=String(size);
+  fontSizeValue.textContent=size+"px";
+  document.documentElement.style.setProperty("--typing-font-size",size+"px");
+}
+function applyEssay(essay){
+  currentEssay=essay;
+  sample=essay.passage;
+  const task=taskGroup(essay),wordCount=String(sample.trim().split(/\s+/).length);
+  document.getElementById("taskBadge").textContent=task==="academic1"?"TASK 1 · ACADEMIC":task==="general1"?"TASK 1 · GENERAL":"TASK 2";
+  document.getElementById("essayType").textContent=essay.type;
+  document.getElementById("essayTitle").textContent=essay.title;
+  document.getElementById("essayQuestion").textContent=essay.question;
+  document.getElementById("promptOrigin").textContent=essay.promptOrigin||"公开题目";
+  document.getElementById("wordGuidance").textContent="至少 "+(essay.minWords||(task==="task2"?250:150))+" 词";
+  const source=document.getElementById("essaySource");
+  const sourceUrl=new URL(essay.sourceUrl);
+  if(sourceUrl.protocol!=="https:")throw new Error("Essay source links must use HTTPS.");
+  source.href=sourceUrl.href;
+  source.textContent=essay.sourceTitle+" ↗";
+  document.getElementById("wordCount").textContent=wordCount;
+  totalWordsDisplay.textContent=wordCount;
+  input.maxLength=sample.length;
+  renderStrategy(essay);
+  renderVisual(essay);
+}
+function refreshCatalog(){const filter=taskFilter.value,groups=[{id:"academic1",label:"Task 1 · Academic"},{id:"general1",label:"Task 1 · General Training"},{id:"task2",label:"Task 2 · Essays"}],available=library.filter(function(essay){return filter==="all"||taskGroup(essay)===filter});essaySelect.replaceChildren();groups.forEach(function(group){const matches=available.filter(function(essay){return taskGroup(essay)===group.id});if(!matches.length)return;const optgroup=document.createElement("optgroup");optgroup.label=group.label;matches.forEach(function(essay){const option=document.createElement("option");option.value=essay.id;option.textContent=essay.label;optgroup.appendChild(option)});essaySelect.appendChild(optgroup)});const selected=available.find(function(essay){return essay.id===currentEssay.id})||available[0];if(!selected)throw new Error("No practice prompts are available for the selected IELTS task.");essaySelect.value=selected.id;applyEssay(selected);reset()}
+taskFilter.addEventListener("change",refreshCatalog);
+essaySelect.addEventListener("change",function(){const selected=library.find(function(essay){return essay.id===essaySelect.value});if(!selected)return;applyEssay(selected);reset()});
+const chartColors=["#438161","#e1a15e","#718ac4","#bd6f65"];
+function addSvgText(svg,x,y,text,anchor){const node=document.createElementNS("http://www.w3.org/2000/svg","text");node.setAttribute("x",String(x));node.setAttribute("y",String(y));node.setAttribute("text-anchor",anchor||"middle");node.textContent=text;svg.appendChild(node)}
+function renderChart(chart){const width=640,height=270,left=54,right=16,top=18,bottom=44,plotWidth=width-left-right,plotHeight=height-top-bottom,svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 "+width+" "+height);svg.setAttribute("class","visual-chart");svg.setAttribute("role","img");svg.setAttribute("aria-label",chart.caption);
+for(let tick=0;tick<=4;tick++){const value=(chart.max||100)*tick/4,y=top+plotHeight-(plotHeight*tick/4),line=document.createElementNS("http://www.w3.org/2000/svg","line");line.setAttribute("x1",String(left));line.setAttribute("x2",String(width-right));line.setAttribute("y1",String(y));line.setAttribute("y2",String(y));line.setAttribute("class","grid");svg.appendChild(line);addSvgText(svg,left-10,y+4,String(Math.round(value)),"end")}
+const axis=document.createElementNS("http://www.w3.org/2000/svg","line");axis.setAttribute("x1",String(left));axis.setAttribute("x2",String(width-right));axis.setAttribute("y1",String(top+plotHeight));axis.setAttribute("y2",String(top+plotHeight));axis.setAttribute("class","axis");svg.appendChild(axis);
+const series=chart.series||[];
+if(chart.kind==="line"){const groupWidth=plotWidth/chart.labels.length;series.forEach(function(item,seriesIndex){const points=item.values.map(function(value,index){return{x:left+groupWidth*(index+.5),y:top+plotHeight-(value/(chart.max||100))*plotHeight}}),path=document.createElementNS("http://www.w3.org/2000/svg","polyline");path.setAttribute("points",points.map(function(point){return point.x+","+point.y}).join(" "));path.setAttribute("fill","none");path.setAttribute("stroke",chartColors[seriesIndex%chartColors.length]);path.setAttribute("stroke-width","3");svg.appendChild(path);points.forEach(function(point){const dot=document.createElementNS("http://www.w3.org/2000/svg","circle");dot.setAttribute("cx",String(point.x));dot.setAttribute("cy",String(point.y));dot.setAttribute("r","4");dot.setAttribute("fill",chartColors[seriesIndex%chartColors.length]);svg.appendChild(dot)})});chart.labels.forEach(function(label,index){addSvgText(svg,left+groupWidth*(index+.5),height-14,label)})
+}else{const groupWidth=plotWidth/chart.labels.length,barWidth=Math.min(34,groupWidth*.68/series.length);chart.labels.forEach(function(label,index){const center=left+groupWidth*(index+.5);addSvgText(svg,center,height-14,label);series.forEach(function(item,seriesIndex){const value=item.values[index],bar=document.createElementNS("http://www.w3.org/2000/svg","rect"),barHeight=(value/(chart.max||100))*plotHeight,x=center-(barWidth*series.length)/2+seriesIndex*barWidth,y=top+plotHeight-barHeight;bar.setAttribute("x",String(x));bar.setAttribute("y",String(y));bar.setAttribute("width",String(Math.max(8,barWidth-3)));bar.setAttribute("height",String(barHeight));bar.setAttribute("rx","3");bar.setAttribute("fill",chartColors[seriesIndex%chartColors.length]);svg.appendChild(bar)})})}
+const legend=document.createElement("div");legend.className="visual-legend";series.forEach(function(item,index){const entry=document.createElement("span"),swatch=document.createElement("span");entry.className="legend-item";swatch.className="legend-swatch";swatch.style.backgroundColor=chartColors[index%chartColors.length];entry.appendChild(swatch);entry.appendChild(document.createTextNode(item.name));legend.appendChild(entry)});return{svg:svg,legend:legend}}
+function makeTable(columns,rows){const table=document.createElement("table"),thead=document.createElement("thead"),headRow=document.createElement("tr"),tbody=document.createElement("tbody");table.className="visual-table";columns.forEach(function(value){const cell=document.createElement("th");cell.textContent=value;headRow.appendChild(cell)});thead.appendChild(headRow);rows.forEach(function(row){const tr=document.createElement("tr");row.forEach(function(value){const cell=document.createElement("td");cell.textContent=value;tr.appendChild(cell)});tbody.appendChild(tr)});table.append(thead,tbody);return table}
+function renderVisual(essay){const data=essay.visual;taskVisual.replaceChildren();taskVisual.hidden=!data;if(!data)return;const caption=document.createElement("p");caption.className="visual-caption";caption.textContent=data.caption;taskVisual.appendChild(caption);
+if(data.kind==="bar"||data.kind==="line"||data.kind==="mixed"){const chart=renderChart(data);taskVisual.append(chart.svg,chart.legend);if(data.kind==="mixed"&&data.table){const label=document.createElement("p");label.className="visual-caption";label.textContent="Average journey time (minutes)";taskVisual.append(label,makeTable(data.table.columns,data.table.rows))}}
+else if(data.kind==="table")taskVisual.appendChild(makeTable(data.columns,data.rows));
+else if(data.kind==="pie"){const colors=["#438161","#e1a15e","#718ac4","#bd6f65"],panels=document.createElement("div");panels.className="pie-panels";data.groups.forEach(function(group){const panel=document.createElement("div"),title=document.createElement("div"),pie=document.createElement("div"),stops=[];panel.className="pie-panel";title.className="pie-title";title.textContent=group.name;pie.className="pie-chart";let start=0;group.values.forEach(function(value,index){const end=start+value*3.6;stops.push(colors[index%colors.length]+" "+start+"deg "+end+"deg");start=end});pie.style.background="conic-gradient("+stops.join(",")+")";panel.append(title,pie);panels.appendChild(panel)});taskVisual.appendChild(panels);const legend=document.createElement("div");legend.className="visual-legend";data.labels.forEach(function(item,index){const entry=document.createElement("span"),swatch=document.createElement("span");entry.className="legend-item";swatch.className="legend-swatch";swatch.style.backgroundColor=colors[index%colors.length];entry.append(swatch,document.createTextNode(item));legend.appendChild(entry)});taskVisual.appendChild(legend)}
+else if(data.kind==="process"){const flow=document.createElement("div");flow.className="process-flow";data.steps.forEach(function(step,index){const box=document.createElement("span");box.className="process-step";box.textContent=step;flow.appendChild(box);if(index<data.steps.length-1){const arrow=document.createElement("span");arrow.className="process-arrow";arrow.textContent="→";flow.appendChild(arrow)}});taskVisual.appendChild(flow)}
+else if(data.kind==="maps"){const panels=document.createElement("div");panels.className="map-panels";data.maps.forEach(function(map){const panel=document.createElement("div"),title=document.createElement("div"),grid=document.createElement("div");panel.className="map-panel";title.className="map-title";title.textContent=map.name;grid.className="map-layout";map.items.forEach(function(item){const cell=document.createElement("div");cell.className="map-cell";cell.textContent=item;grid.appendChild(cell)});panel.append(title,grid);panels.appendChild(panel)});taskVisual.appendChild(panels)}
+}
+function comparableCharacter(character){
+  if(character==="‘"||character==="’"||character==="‛")return"'";
+  if(character==="“"||character==="”")return'"';
+  if("‐‑‒–—―−".includes(character))return"-";
+  return character;
+}
+function charactersMatch(typedCharacter,expectedCharacter){return comparableCharacter(typedCharacter)===comparableCharacter(expectedCharacter)}
+function renderPassage(){
+  const typed=input.value,fragment=document.createDocumentFragment();
+  for(let i=0;i<sample.length;i++){
+    const span=document.createElement("span");
+    span.className=i<typed.length?(charactersMatch(typed[i],sample[i])?"correct":"incorrect"):i===typed.length?"current":"upcoming";
+    span.textContent=sample[i];
+    fragment.appendChild(span);
+  }
+  passage.replaceChildren(fragment);
+  const current=passage.querySelector(".current");
+  if(current){
+    const box=passage.getBoundingClientRect(),at=current.getBoundingClientRect();
+    if(at.bottom>box.bottom-8||at.top<box.top+8)current.scrollIntoView({block:"nearest",behavior:"smooth"});
+  }
+}
+function fmt(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
+function setStatValue(element,value,unit){
+  const number=document.createTextNode(String(value)),suffix=document.createElement("span");
+  suffix.textContent=unit;
+  element.replaceChildren(number,suffix);
+}
+function stats(){
+  const text=input.value;
+  let correct=0;
+  for(let i=0;i<text.length;i++)if(charactersMatch(text[i],sample[i]))correct++;
+  const words=sample.trim().split(/\s+/).length,typedWords=text.trim()?text.trim().split(/\s+/).length:0,elapsed=startedAt===null?0:Math.max(0,(Date.now()-startedAt)/1000),rateTime=Math.max(1,elapsed),accuracy=text.length?Math.round(correct/text.length*100):100,wpm=elapsed>0?Math.round(correct/5/(rateTime/60)):0,progress=Math.min(100,Math.round(typedWords/words*100));
+  timerDisplay.textContent=mode==="full"?fmt(Math.floor(elapsed)):fmt(remainingSeconds);
+  setStatValue(wpmDisplay,wpm,"WPM");
+  setStatValue(accuracyDisplay,accuracy,"%");
+  setStatValue(typedDisplay,text.length,"字符");
+  completedWordsDisplay.textContent=String(Math.min(typedWords,words));
+  remainingDisplay.textContent=String(Math.max(0,sample.length-text.length));
+  progressFill.style.width=progress+"%";
+  progressBar.setAttribute("aria-valuenow",String(progress));
+  timerCard.classList.toggle("urgent",mode==="timed"&&remainingSeconds<=10&&startedAt!==null);
+}
+function stop(){if(timerId!==null){clearInterval(timerId);timerId=null}}
+function resultStorageKey(){return"ielts-type:last-result:v1:"+currentEssay.id+":"+mode+":"+(mode==="timed"?duration:"full")}
+function readPreviousResult(key){
+  const raw=window.localStorage.getItem(key);
+  if(raw===null)return null;
+  let saved;
+  try{saved=JSON.parse(raw)}catch(error){throw new Error("Saved result data is invalid.")}
+  if(!saved||!Number.isSafeInteger(saved.wpm)||saved.wpm<0||!Number.isInteger(saved.accuracy)||saved.accuracy<0||saved.accuracy>100||!Number.isSafeInteger(saved.typedLength)||saved.typedLength<0||saved.typedLength>sample.length)throw new Error("Saved result data is incomplete.");
+  return saved;
+}
+function compareAndStoreResult(current){
+  if(current.typedLength===0)return{state:"neutral",effect:null,message:"本轮没有输入内容，不计入上次成绩。"};
+  const key=resultStorageKey();
+  let previous=null,readFailed=false,writeFailed=false;
+  try{previous=readPreviousResult(key)}catch(error){readFailed=true}
+  try{window.localStorage.setItem(key,JSON.stringify(current))}catch(error){writeFailed=true}
+  if(readFailed)return{state:"neutral",effect:null,message:writeFailed?"上次成绩无法读取且本轮未能保存，暂时无法比较。":"上次记录无效，已重新保存本轮成绩；下次练习可开始比较。"};
+  if(!previous)return{state:"neutral",effect:null,message:writeFailed?"首次练习；浏览器未能保存成绩，因此下次无法比较。":"首次练习，已保存成绩供下次比较。"};
+  const speedDelta=current.wpm-previous.wpm,accuracyDelta=current.accuracy-previous.accuracy;
+  const improved=speedDelta>=0&&accuracyDelta>=0&&(speedDelta>0||accuracyDelta>0);
+  const regressed=speedDelta<=0&&accuracyDelta<=0&&(speedDelta<0||accuracyDelta<0);
+  const signed=function(value){return(value>0?"+":"")+value};
+  const scoreLine="上次 "+previous.wpm+" WPM / "+previous.accuracy+"% → 本次 "+current.wpm+" WPM / "+current.accuracy+"%；";
+  let state="neutral",effect=null,message;
+  if(improved){state="improved";effect="fireworks";message=scoreLine+"进步：速度 "+signed(speedDelta)+" WPM，正确率 "+signed(accuracyDelta)+" 个百分点。"}
+  else if(regressed){state="regressed";effect="bombs";message=scoreLine+"退步：速度 "+signed(speedDelta)+" WPM，正确率 "+signed(accuracyDelta)+" 个百分点。"}
+  else if(speedDelta===0&&accuracyDelta===0)message=scoreLine+"本次与上次持平。"
+  else message=scoreLine+"速度与正确率一升一降，本次不判定为进步或退步。"
+  message+="（仅比较同一篇文章、同一练习模式和时长）";
+  if(writeFailed)message+=" 本次成绩未能保存，无法作为下次比较基准。";
+  const magnitude=Math.abs(speedDelta)/Math.max(10,previous.wpm)+Math.abs(accuracyDelta)/20;
+  const intensity=Math.min(20,6+Math.floor(magnitude*10));
+  return{state:state,effect:effect,intensity:intensity,message:message};
+}
+function stopEffect(){
+  if(effectFrame)window.cancelAnimationFrame(effectFrame);
+  effectFrame=0;
+  effectLayer.classList.remove("active");
+  effectLayer.removeAttribute("data-effect");
+  const context=effectCanvas.getContext("2d");
+  if(context)context.clearRect(0,0,window.innerWidth,window.innerHeight);
+}
+function playComparisonEffect(type,intensity){
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  stopEffect();
+  const context=effectCanvas.getContext("2d");
+  if(!context){result.appendChild(document.createTextNode(" 动画效果无法在此浏览器中显示。"));return}
+  const width=window.innerWidth,height=window.innerHeight,scale=Math.min(window.devicePixelRatio||1,2);
+  effectCanvas.width=Math.round(width*scale);effectCanvas.height=Math.round(height*scale);
+  context.setTransform(scale,0,0,scale,0,0);
+  effectLayer.dataset.effect=type;
+  effectLayer.classList.add("active");
+  const isFireworks=type==="fireworks",count=isFireworks?intensity:Math.min(5,1+Math.floor(intensity/5));
+  const bursts=Array.from({length:count},function(_,index){
+    const hue=Math.floor(Math.random()*360),launch=.25+Math.random()*.3;
+    return{x:width*(.08+Math.random()*.84),y:height*(.13+Math.random()*.48),delay:isFireworks?index*110+Math.random()*180:index*300+Math.random()*160,launch:launch,hue:hue,particles:Array.from({length:isFireworks?42:50},function(){const angle=Math.random()*Math.PI*2;return{angle:angle,delay:Math.random()*.04,speed:isFireworks?1.2+Math.random()*3.8:.7+Math.random()*3.2,life:.8+Math.random()*1.25,size:1+Math.random()*2.2}})}
+  });
+  const endTime=Math.max.apply(null,bursts.map(function(burst){return burst.delay+(isFireworks?burst.launch*1000+2200:2500)}));
+  const started=performance.now();
+  function draw(now){
+    const elapsed=now-started;
+    context.clearRect(0,0,width,height);
+    bursts.forEach(function(burst){
+      const age=(elapsed-burst.delay)/1000;
+      if(age<0)return;
+      if(isFireworks&&age<burst.launch){
+        const progress=age/burst.launch,launchY=height+16+(burst.y-height-16)*progress;
+        context.beginPath();context.moveTo(burst.x,launchY+24);context.lineTo(burst.x,launchY);context.strokeStyle="hsla("+burst.hue+",95%,70%,.8)";context.lineWidth=2;context.stroke();
+        context.beginPath();context.arc(burst.x,launchY,3,0,Math.PI*2);context.fillStyle="hsl("+burst.hue+",100%,78%)";context.fill();
+        return;
+      }
+      const burstAge=isFireworks?age-burst.launch:age;
+      if(!isFireworks&&burstAge<.22){
+        context.beginPath();context.arc(burst.x,burst.y,9,0,Math.PI*2);context.fillStyle="#262522";context.fill();
+        context.beginPath();context.moveTo(burst.x+5,burst.y-6);context.lineTo(burst.x+12,burst.y-14);context.strokeStyle="#f1a342";context.lineWidth=3;context.stroke();
+      }
+      if(!isFireworks&&burstAge<.7){
+        const radius=18+burstAge*105,alpha=1-burstAge/.7;
+        const glow=context.createRadialGradient(burst.x,burst.y,0,burst.x,burst.y,radius);
+        glow.addColorStop(0,"rgba(255,250,195,"+alpha+")");glow.addColorStop(.28,"rgba(255,128,35,"+alpha+")");glow.addColorStop(1,"rgba(195,48,20,0)");
+        context.fillStyle=glow;context.beginPath();context.arc(burst.x,burst.y,radius,0,Math.PI*2);context.fill();
+        context.beginPath();context.arc(burst.x,burst.y,20+burstAge*95,0,Math.PI*2);context.strokeStyle="rgba(255,120,40,"+alpha+")";context.lineWidth=3;context.stroke();
+      }
+      burst.particles.forEach(function(particle){
+        const time=burstAge-particle.delay;
+        if(time<0||time>particle.life)return;
+        const alpha=1-time/particle.life,x=burst.x+Math.cos(particle.angle)*particle.speed*time*58,y=burst.y+Math.sin(particle.angle)*particle.speed*time*58+time*time*45;
+        context.globalAlpha=alpha;
+        context.beginPath();context.arc(x,y,particle.size*(isFireworks?1:1.6),0,Math.PI*2);
+        context.fillStyle=isFireworks?"hsl("+((burst.hue+Math.random()*38)%360)+",100%,68%)":(["#272624","#ff6a24","#f5b13d"][Math.floor(Math.random()*3)]);
+        context.fill();
+      });
+      context.globalAlpha=1;
+    });
+    if(elapsed<endTime){effectFrame=window.requestAnimationFrame(draw)}
+    else{effectFrame=0;effectLayer.classList.remove("active");effectLayer.removeAttribute("data-effect");context.clearRect(0,0,width,height)}
+  }
+  effectFrame=window.requestAnimationFrame(draw);
+}
+function finish(reason){
+  if(finished)return;
+  finished=true;stop();input.disabled=true;startButton.disabled=true;statusDot.classList.remove("live");statusText.textContent="练习已结束";
+  let correct=0;
+  for(let i=0;i<input.value.length;i++)if(charactersMatch(input.value[i],sample[i]))correct++;
+  const elapsed=startedAt===null?0:Math.max(1,(Date.now()-startedAt)/1000),wpm=Math.round(correct/5/(elapsed/60)),accuracy=input.value.length?Math.round(correct/input.value.length*100):100;
+  const comparison=compareAndStoreResult({wpm:wpm,accuracy:accuracy,correct:correct,elapsedSeconds:elapsed,typedLength:input.value.length});
+  const headline=document.createElement("strong"),comparisonLine=document.createElement("div");
+  headline.textContent=reason==="complete"?"全文完成，做得很好！":"本轮练习结束";
+  comparisonLine.className="comparison-message "+comparison.state;
+  comparisonLine.textContent=comparison.message;
+  result.replaceChildren(headline,document.createTextNode("　速度 "+wpm+" WPM　·　正确率 "+accuracy+"%　·　正确输入 "+correct+" 个字符"),comparisonLine);
+  result.classList.add("visible");stats();
+  if(comparison.effect)playComparisonEffect(comparison.effect,comparison.intensity);
+}
+function startClock(){if(startedAt!==null||finished)return;startedAt=Date.now();durationRange.disabled=true;statusDot.classList.add("live");statusText.textContent="正在计时";timerId=window.setInterval(function(){if(mode==="timed"){remainingSeconds=Math.max(0,duration-Math.floor((Date.now()-startedAt)/1000));if(remainingSeconds<=0){stats();finish("time");return}}stats()},200)}
+function reset(){stop();stopEffect();startedAt=null;finished=false;remainingSeconds=duration;durationRange.disabled=mode==="full";input.value="";input.disabled=false;startButton.disabled=false;result.classList.remove("visible");result.textContent="";statusDot.classList.remove("live");statusText.textContent="等待开始";startButton.textContent="开始练习 →";renderPassage();stats()}
+input.addEventListener("input",function(){if(finished)return;if(input.value.length)startClock();renderPassage();stats();if(input.value.length>=sample.length)finish("complete")});
+input.addEventListener("paste",function(event){event.preventDefault()});
+input.addEventListener("drop",function(event){event.preventDefault()});
+startButton.addEventListener("click",function(){if(finished)return;input.focus();startButton.textContent="专注输入中 ⌨";if(input.value.length)startClock()});
+resetButton.addEventListener("click",function(){reset();input.focus()});
+modeButtons.forEach(function(button){button.addEventListener("click",function(){if(startedAt!==null)return;mode=button.dataset.mode;modeButtons.forEach(function(item){const active=item===button;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active))});durationRange.disabled=mode==="full";timerCard.classList.remove("urgent");stats()})});
+durationRange.addEventListener("input",function(){if(startedAt!==null||mode==="full")return;const minutes=durationOptions[Number(durationRange.value)];if(minutes===undefined)throw new Error("Invalid countdown duration");duration=minutes*60;remainingSeconds=duration;durationValue.textContent=minutes+" 分钟";durationRange.setAttribute("aria-valuetext",minutes+"分钟");stats()});
+fontSizeRange.addEventListener("input",function(){setFontSize(fontSizeRange.value)});
+fontSmaller.addEventListener("click",function(){setFontSize(Math.max(Number(fontSizeRange.min),Number(fontSizeRange.value)-1))});
+fontLarger.addEventListener("click",function(){setFontSize(Math.min(Number(fontSizeRange.max),Number(fontSizeRange.value)+1))});
+document.addEventListener("keydown",function(event){if(event.key==="Escape"&&document.activeElement===input)input.blur()});refreshCatalog()
+}());
+</script>
+</body>
+</html>
